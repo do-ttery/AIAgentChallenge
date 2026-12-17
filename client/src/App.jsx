@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import ProjectIntro from "./ProjectIntro.jsx";
 import LandingPage from "./pages/m/LandingPage.jsx";
 import StoreStatusPage from "./pages/m/StoreStatusPage.jsx";
+import PhoneSubscribePreview from "./pages/m/PhoneSubscribePreview.jsx";
 import OwnerDashboard from "./pages/owner/OwnerDashboard.jsx";
 import OwnerGate from "./pages/owner/OwnerGate.jsx";
 
@@ -23,6 +24,8 @@ export default function App() {
       <Route path="/" element={<OwnerGate><OwnerDashboard /></OwnerGate>} />
       <Route path="/intro" element={<ProjectIntro />} />
       <Route path="/m/store" element={<StoreStatusPage />} />
+      {/* T-31 알림톡 신청 카드 mock 미리보기 — 개발 서버에서만 연다 (배포 빌드엔 없음) */}
+      {import.meta.env.DEV && <Route path="/m/preview/phone" element={<PhoneSubscribePreview />} />}
       <Route path="/m/:machineId" element={<LandingPage />} />
       <Route path="/m/:machineId/progress" element={<Navigate to=".." relative="path" replace />} />
       <Route path="/owner" element={<OwnerGate><OwnerDashboard /></OwnerGate>} />

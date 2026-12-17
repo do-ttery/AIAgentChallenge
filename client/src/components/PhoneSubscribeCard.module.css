@@ -1,0 +1,156 @@
+/* T-31 알림톡 신청 카드 — 토큰은 styles/tokens.css. 카드·버튼 모양은 LandingPage와 같게 맞춘다.
+   고객 화면이라 빨강 금지: 입력 오류도 방치색(주황) 계열로만 표시한다. */
+
+.card {
+  padding: var(--space-3);
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-subtitle);
+  font-weight: 800;
+}
+
+.sub {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-sub);
+  font-size: var(--text-caption);
+  line-height: 1.6;
+}
+
+.label {
+  display: block;
+  margin-top: var(--space-3);
+  font-size: var(--text-caption);
+  font-weight: 700;
+}
+
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--text-subtitle);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.input::placeholder {
+  color: var(--state-idle);
+  font-weight: 500;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  background: var(--color-card);
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+.inputError,
+.inputError:focus {
+  border-color: var(--state-abandoned);
+  box-shadow: 0 0 0 3px var(--state-abandoned-tint);
+}
+
+.hint {
+  margin: var(--space-1) 0 0;
+  color: var(--state-abandoned);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  margin-top: var(--space-3);
+  font-size: var(--text-caption);
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.checkbox {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--color-primary);
+}
+
+.consentDetail {
+  display: block;
+  margin-top: 4px;
+  color: var(--color-text-sub);
+  font-size: var(--text-small);
+}
+
+.button {
+  display: block;
+  width: 100%;
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-radius: var(--radius-button);
+  background: var(--color-primary);
+  color: #fff;
+  font-family: inherit;
+  font-size: var(--text-body);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.button:active:not(:disabled) {
+  background: var(--color-primary-dark);
+}
+
+.button:disabled {
+  background: var(--color-border);
+  color: var(--color-text-sub);
+  cursor: not-allowed;
+}
+
+.submitError {
+  margin: var(--space-2) 0 0;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-input);
+  background: var(--state-abandoned-tint);
+  color: var(--color-text);
+  font-size: var(--text-caption);
+}
+
+.fineprint {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-sub);
+  font-size: var(--text-small);
+  text-align: center;
+}
+
+/* 신청 완료 타일 — LandingPage의 tileOn과 같은 톤 */
+.done {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-card);
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  font-size: var(--text-caption);
+  line-height: 1.6;
+}
+
+.doneIcon {
+  flex: none;
+  font-size: var(--text-subtitle);
+  line-height: 1.4;
+}
